@@ -18,17 +18,19 @@ The C example models relay decisions. Original device firmware and hardware phot
 
 ## Run the C example
 
-[esp.c](src/esp.c) isolates the decision logic so you can test it without a board. This educational example runs on a computer and does not include hardware drivers or the original board firmware.
+[esp.c](src/esp.c) is an interactive C11 simulation by Yogesh. It runs on a computer with simulated input. Board firmware and physical validation are separate.
 
 ```sh
-gcc -std=c11 -DTEST src/esp.c -o check
-./check
+gcc -std=c11 -Wall -Wextra -pedantic src/esp.c -o esp
+./esp
 ```
 
-The program exits silently when all assertions pass. Hardware behavior requires separate validation.
+Example input in prompt order: `1 1 1 1 ON 10`. Expected output includes `Status: ON`.
+
+Run `python3 tests/check.py` from the repository root to compile and check sample inputs. The [previous inline assertions](https://github.com/avulayogesh22-ui/ESP8266-Connected-Home/blob/f37a64a8ae9b8a1254e8869e0557d7a1ad7fe4a9/src/esp.c) apply to the earlier function API.
 
 ## Next iteration
 
 Document the communications architecture, test reconnect behavior and add access control.
 
-[View the project on my portfolio](https://avula-yogesh.dearpause16.chatgpt.site/projects/esp) · Avula Yogesh
+[View the project on my portfolio](https://avulayogesh22-ui.github.io/projects/esp/) · Avula Yogesh
